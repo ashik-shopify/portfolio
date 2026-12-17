@@ -1,7 +1,4 @@
 {
-  "buildCommand": "echo 'static site'",
-  "outputDirectory": ".",
-  "framework": null,
   "rewrites": [
     {
       "source": "/api/(.*)",

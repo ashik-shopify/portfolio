@@ -673,52 +673,6 @@ ol.steps p{
 
 .four{grid-template-columns:repeat(4,minmax(0,1fr))}
 
-  .recent-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-  .recent-card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    overflow:hidden;
-    box-shadow:var(--card-shadow);
-    transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);
-    animation:fadeUp 0.8s cubic-bezier(0.2,0.8,0.2,1) both;
-  }
-  .recent-card:hover{
-    transform:translateY(-8px);
-    border-color:var(--accent);
-    box-shadow:var(--card-shadow-hover);
-  }
-  .recent-card img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    background:linear-gradient(135deg, var(--line), var(--bg-elevated));
-  }
-  .recent-card .rc-content{padding:24px}
-  .recent-card .rc-tag{
-    display:inline-block;
-    font-size:.7rem;
-    font-weight:700;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--accent);
-    background:var(--accent-soft);
-    padding:4px 10px;
-    border-radius:99px;
-    margin-bottom:12px;
-  }
-  .recent-card h3{font-size:1.2rem;margin:0 0 8px}
-  .recent-card p{color:var(--mute);font-size:.95rem;line-height:1.6;margin:0 0 16px}
-  .recent-card a{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-weight:600;
-    color:var(--accent);
-    font-size:.9rem;
-    transition:gap 0.2s;
-  }
-  .recent-card a:hover{gap:10px}
 
 .contact{
   margin-top:80px;
@@ -964,13 +918,6 @@ form .btn{justify-self:start;width:fit-content}
     <p class="sub" data-bn="Shopify, WordPress ও HubSpot-এ dibvিয়erse প্রজেক্ট।">Diverse projects across Shopify, WordPress and HubSpot.</p>
     <div class="grid work" id="projects"></div>
   </section>
-
-  <section class="block" id="recent-work">
-    <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
-    <p class="sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
-    <div class="grid recent-grid" id="recentProjects"></div>
-  </section>
-
   <section class="block" id="process">
     <h2 data-bn="আমি যেভাবে কাজ করি">How a project runs</h2>
     <ol class="steps grid four">
@@ -1081,19 +1028,6 @@ $("#projects").innerHTML = PROJECTS.map((p, i) => `
     <h3>${p.name}</h3>
     <p data-bn="${p.descBn}">${p.desc}</p>
     <a href="https://${p.url}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-  </article>
-`).join("");
-
-// Render recent work
-$("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
-  <article class="recent-card" style="animation-delay:${i * 100}ms">
-    <img src="${p.image}" alt="${p.name}" loading="lazy">
-    <div class="rc-content">
-      <span class="rc-tag">${p.platform}</span>
-      <h3>${p.name}</h3>
-      <p data-bn="${p.descBn}">${p.desc}</p>
-      <a href="https://${p.url}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-    </div>
   </article>
 `).join("");
 

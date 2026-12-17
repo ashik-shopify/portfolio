@@ -1,7 +1,7 @@
-# Ignore all files except the portfolio
 *
 !index.html
 !api/
+!api/contact.js
 !package.json
 !vercel.json
 !profile.webp

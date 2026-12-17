@@ -1051,7 +1051,12 @@ $("#form").onsubmit = async e => {
   note.textContent = lang === "bn" ? "পাঠানো হচ্ছে…" : "Sending…";
   let ok = false;
   try {
-    const r = await fetch("/api/contact", { method: "POST", body: new FormData(f) });
+    const data = Object.fromEntries(new FormData(f).entries());
+    const r = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
     ok = r.ok && (await r.json()).ok === true;
   } catch (x) {}
   btn.disabled = false;

@@ -22,7 +22,7 @@ export default async function handler(req, res) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sender: { name: "Portfolio Contact", email: "contact@yourportfolio.com" },
+        sender: { name: "Portfolio Contact", email: "absolutewebsolutionbd@gmail.com" },
         replyTo: { name, email },
         to: [{ email: "ashikwdd@gmail.com" }], // Admin email who will receive submissions
         subject: `New enquiry from ${name} — ${service}`,

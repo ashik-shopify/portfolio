@@ -468,8 +468,7 @@ h1 em.in{
   animation-delay:1s;
   font:500 .75rem/1.8 ui-monospace,monospace;
   color:var(--mute);
-  white-space:pre;
-  overflow-x:auto;
+  white-space:pre-wrap;
   background:var(--bg-elevated);
   position:relative;
 }
@@ -674,6 +673,53 @@ ol.steps p{
 
 .four{grid-template-columns:repeat(4,minmax(0,1fr))}
 
+  .recent-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .recent-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--card-shadow);
+    transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+    animation:fadeUp 0.8s cubic-bezier(0.2,0.8,0.2,1) both;
+  }
+  .recent-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--accent);
+    box-shadow:var(--card-shadow-hover);
+  }
+  .recent-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    background:linear-gradient(135deg, var(--line), var(--bg-elevated));
+  }
+  .recent-card .rc-content{padding:24px}
+  .recent-card .rc-tag{
+    display:inline-block;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    padding:4px 10px;
+    border-radius:99px;
+    margin-bottom:12px;
+  }
+  .recent-card h3{font-size:1.2rem;margin:0 0 8px}
+  .recent-card p{color:var(--mute);font-size:.95rem;line-height:1.6;margin:0 0 16px}
+  .recent-card a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-weight:600;
+    color:var(--accent);
+    font-size:.9rem;
+    transition:gap 0.2s;
+  }
+  .recent-card a:hover{gap:10px}
+
 .contact{
   margin-top:80px;
   background:linear-gradient(135deg, var(--deep) 0%, var(--bg-elevated) 100%);
@@ -827,7 +873,7 @@ form .btn{justify-self:start;width:fit-content}
 <main class="wrap" id="top">
   <div class="hero">
     <div>
-      <div class="photo" id="photo">AR</div>
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Ashikur Rahman" class="photo" style="width:72px;height:72px;border-radius:50%;object-fit:cover;">
       <h1>
         <span data-bn="আপনার ব্র্যান্ডের মতো করে">I build</span>
         <em id="rot">Shopify stores</em>
@@ -842,8 +888,7 @@ form .btn{justify-self:start;width:fit-content}
       </div>
     </div>
     <div class="store" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i>&nbsp;your-store.myshopify.com</div>
-      <div class="sec s1"><b>hero.liquid</b><span></span><span></span><span></span></div>
+            <div class="sec s1"><b>hero.liquid</b><span></span><span></span><span></span></div>
       <div class="sec s2"><b>products.liquid</b><div></div><div></div><div></div></div>
       <div class="sec s3"><b>schema</b>{% schema %}
   { "name": "Featured products",
@@ -920,6 +965,12 @@ form .btn{justify-self:start;width:fit-content}
     <div class="grid work" id="projects"></div>
   </section>
 
+  <section class="block" id="recent-work">
+    <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
+    <p class="sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
+    <div class="grid recent-grid" id="recentProjects"></div>
+  </section>
+
   <section class="block" id="process">
     <h2 data-bn="আমি যেভাবে কাজ করি">How a project runs</h2>
     <ol class="steps grid four">
@@ -971,12 +1022,54 @@ form .btn{justify-self:start;width:fit-content}
 // ---- EDIT YOUR DETAILS HERE ----
 const ME = { email: "", whatsapp: "", photo: "" };  // photo: image URL, e.g. "photo.jpg"
 const PROJECTS = [
-  ["Shopify", "Zehn Fashion", "zehnfashion.de", "Custom Shopify theme and store build for fashion brand.", "ফ্যাশন ব্র্যান্ডের জন্য কাস্টম Shopify থিম ও স্টোর বিল্ড।"],
-  ["Shopify", "Shokher Gari", "shokhergari.com", "Custom Shopify theme and app development for automotive marketplace.", "মোটর যান বাজারপ্লেসের জন্য কাস্টম Shopify থিম ও অ্যাপ ডেভেলপমেন্ট।"],
-  ["WordPress", "Nexelle Agency", "nexelleagency.com", "Full WordPress store build with custom sections and integrations.", "কাস্টম সেকশন ও ইন্টিগ্রেশনসহ পুরো WordPress স্টোর বিল্ড।"],
-  ["WordPress", "Comfort Power", "comfortpower.net", "WordPress website design and development for power solutions company.", "শক্তি সমাধান কোম্পানির জন্য ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট।"],
-  ["WordPress", "AJSBD", "ajsbd.org", "Non-profit organization website with event management.", "ইভেন্ট ম্যানেজমেন্টসহ অলাভজনক সংস্থার ওয়েবসাইট।"],
-  ["HubSpot", "Hark Accountants", "harkaccountants.com.au", "Professional accounting firm website with custom theme and HubSpot integration.", "কাস্টম থিম ও HubSpot ইন্টিগ্রেশনসহ পেশাদার একাউন্টিং ফার্মের ওয়েবসাইট।"]
+  {
+    platform: "Shopify",
+    name: "Zehn Fashion",
+    url: "zehnfashion.de",
+    desc: "Custom Shopify theme and store build for fashion brand.",
+    descBn: "ফ্যাশন ব্র্যান্ডের জন্য কাস্টম Shopify থিম ও স্টোর বিল্ড।",
+    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&h=500&fit=crop"
+  },
+  {
+    platform: "Shopify",
+    name: "Shokher Gari",
+    url: "shokhergari.com",
+    desc: "Custom Shopify theme and app development for automotive marketplace.",
+    descBn: "মোটর যান বাজারপ্লেসের জন্য কাস্টম Shopify থিম ও অ্যাপ ডেভেলপমেন্ট।",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=500&fit=crop"
+  },
+  {
+    platform: "WordPress",
+    name: "Nexelle Agency",
+    url: "nexelleagency.com",
+    desc: "Full WordPress store build with custom sections and integrations.",
+    descBn: "কাস্টম সেকশন ও ইন্টিগ্রেশনসহ পুরো WordPress স্টোর বিল্ড।",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop"
+  },
+  {
+    platform: "WordPress",
+    name: "Comfort Power",
+    url: "comfortpower.net",
+    desc: "WordPress website design and development for power solutions company.",
+    descBn: "শক্তি সমাধান কোম্পানির জন্য ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট।",
+    image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=500&fit=crop"
+  },
+  {
+    platform: "WordPress",
+    name: "AJSBD",
+    url: "ajsbd.org",
+    desc: "Non-profit organization website with event management.",
+    descBn: "ইভেন্ট ম্যানেজমেন্টসহ অলাভজনক সংস্থার ওয়েবসাইট।",
+    image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&h=500&fit=crop"
+  },
+  {
+    platform: "HubSpot",
+    name: "Hark Accountants",
+    url: "harkaccountants.com.au",
+    desc: "Professional accounting firm website with custom theme and HubSpot integration.",
+    descBn: "কাস্টম থিম ও HubSpot ইন্টিগ্রেশনসহ পেশাদার একাউন্টিং ফার্মের ওয়েবসাইট।",
+    image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&h=500&fit=crop"
+  }
 ];
 
 const $ = s => document.querySelector(s);
@@ -984,10 +1077,23 @@ const $ = s => document.querySelector(s);
 // Render projects
 $("#projects").innerHTML = PROJECTS.map((p, i) => `
   <article class="card" style="animation-delay:${i * 100}ms">
-    <span class="tag">${p[0]}</span>
-    <h3>${p[1]}</h3>
-    <p data-bn="${p[4]}">${p[3]}</p>
-    <a href="https://${p[2]}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+    <span class="tag">${p.platform}</span>
+    <h3>${p.name}</h3>
+    <p data-bn="${p.descBn}">${p.desc}</p>
+    <a href="https://${p.url}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+  </article>
+`).join("");
+
+// Render recent work
+$("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
+  <article class="recent-card" style="animation-delay:${i * 100}ms">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <div class="rc-content">
+      <span class="rc-tag">${p.platform}</span>
+      <h3>${p.name}</h3>
+      <p data-bn="${p.descBn}">${p.desc}</p>
+      <a href="https://${p.url}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+    </div>
   </article>
 `).join("");
 

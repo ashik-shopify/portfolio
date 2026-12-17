@@ -1,0 +1,7 @@
+# Ignore all files except the portfolio
+*
+!index.html
+!api/
+!vercel.json
+!profile.webp
+!.vercelignore

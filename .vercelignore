@@ -1,8 +1,8 @@
-*
-!index.html
-!api/
-!api/contact.js
-!package.json
-!vercel.json
-!profile.webp
-!.vercelignore
+/*
+!/index.html
+!/api
+!/api/contact.js
+!/package.json
+!/vercel.json
+!/profile.webp
+!/.vercelignore

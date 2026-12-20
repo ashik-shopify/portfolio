@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         sender: { name: "Portfolio Contact", email: "absolutewebsolutionbd@gmail.com" },
         replyTo: { name, email },
-        to: [{ email: "ashikwdd@gmail.com" }], // Admin email who will receive submissions
+        to: [{ email: "ashikwdd@gmail.com" }],
         subject: `New enquiry from ${name} — ${service}`,
         htmlContent: `
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>

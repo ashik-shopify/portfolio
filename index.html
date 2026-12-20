@@ -892,7 +892,7 @@ form .btn{justify-self:start;width:fit-content}
   <nav class="wrap">
     <a class="brand" href="#top" data-bn="আশিকুর রহমান">Ashikur Rahman</a>
     <a class="l" href="#services" data-bn="সেবা">Services</a>
-    <a class="l" href="#work" data-bn="কাজ">Work</a>
+    <a class="l" href="#recent-work" data-bn="কাজ">Work</a>
     <a class="l" href="#process" data-bn="পদ্ধতি">Process</a>
     <a class="l" href="#contact" data-bn="যোগাযোগ">Contact</a>
     <div class="lang" role="group" aria-label="Language">
@@ -916,7 +916,7 @@ form .btn{justify-self:start;width:fit-content}
       </p>
       <div class="cta">
         <a class="btn" href="#contact" data-bn="প্রজেক্ট শুরু করুন"><span>Start a project</span></a>
-        <a class="btn alt" href="#work" data-bn="আমার কাজ দেখুন"><span>See my work</span></a>
+        <a class="btn alt" href="#recent-work" data-bn="আমার কাজ দেখুন"><span>See my work</span></a>
       </div>
     </div>
     <div class="store" aria-hidden="true">
@@ -989,12 +989,6 @@ form .btn{justify-self:start;width:fit-content}
         </ul>
       </article>
     </div>
-  </section>
-
-  <section class="block" id="work">
-    <h2 data-bn="আমার কিছু সম্প্রতি বেছে নেওয়া প্রকল্প">Some of my recent project</h2>
-    <p class="sub" data-bn="Shopify, WordPress ও HubSpot-এ dibvিয়erse প্রজেক্ট।">Diverse projects across Shopify, WordPress and HubSpot.</p>
-    <div class="grid work" id="projects"></div>
   </section>
 
   <section class="block" id="recent-work">
@@ -1106,19 +1100,9 @@ const PROJECTS = [
 
 const $ = s => document.querySelector(s);
 
-// Render projects
-$("#projects").innerHTML = PROJECTS.map((p, i) => `
-  <article class="card" style="animation-delay:${i * 100}ms">
-    <span class="tag">${p.platform}</span>
-    <h3>${p.name}</h3>
-    <p data-bn="${p.descBn}">${p.desc}</p>
-    <a href="https://${p.url}" target="_blank" rel="noopener"><span data-bn="ওয়েবসাইট দেখুন">Visit Website</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px;vertical-align:middle"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-  </article>
-`).join("");
-
 // Render recent work
 $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
-  <article class="recent-card" style="animation-delay:${i * 100}ms">
+  <a href="https://${p.url}" target="_blank" rel="noopener" class="recent-card" style="animation-delay:${i * 100}ms;text-decoration:none;color:inherit;display:block;">
     <div class="rc-window">
       <div class="rc-header"><i></i><i></i><i></i></div>
       <div class="rc-image">
@@ -1132,7 +1116,7 @@ $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
       </div>
       <div class="rc-num">0${i + 1}</div>
     </div>
-  </article>
+  </a>
 `).join("");
 
 // Photo replacement
@@ -1222,7 +1206,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     });
   }, { rootMargin: "0px 0px -50px 0px" });
 
-  document.querySelectorAll(".block h2, .block .sub, .card, .steps li, .contact, .stats > div, .hero > div:first-child > *").forEach(el => {
+  document.querySelectorAll(".block h2, .block .sub, .card, .recent-card, .steps li, .contact, .stats > div, .hero > div:first-child > *").forEach(el => {
     if (el.getBoundingClientRect().top > innerHeight) {
       el.classList.add("wait");
       observer.observe(el);

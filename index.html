@@ -673,83 +673,37 @@ ol.steps p{
 
 .four{grid-template-columns:repeat(4,minmax(0,1fr))}
 
-  .recent-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:60px}
-  .recent-card{position:relative;animation:fadeUp 0.8s cubic-bezier(0.2,0.8,0.2,1) both}
-  .rc-window{
-    background:#1a1a1a;
-    border-radius:14px;
-    overflow:hidden;
-    border:1px solid var(--line);
-    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
-    transition:all 0.4s cubic-bezier(0.2,0.8,0.2,1);
-    position:relative;
-    aspect-ratio:3.2/4;
-  }
-  .recent-card:hover .rc-window{
-    transform:translateY(-10px);
-    border-color:var(--accent);
-    box-shadow:0 40px 80px -20px rgba(221,17,87,0.3);
-  }
-  .rc-header{
-    padding:12px 16px;
-    background:var(--bg-elevated);
-    display:flex;
-    gap:6px;
-    border-bottom:1px solid var(--line);
-  }
-  .rc-header i{width:7px;height:7px;border-radius:50%;background:#3a2529}
-  .rc-header i:nth-child(1){background:#ff5f56}
-  .rc-header i:nth-child(2){background:#ffbd2e}
-  .rc-header i:nth-child(3){background:#27c93f}
 
-  .rc-image{
-    height:calc(100% - 32px);
-    overflow:hidden;
-    background:var(--bg);
-    position:relative;
-  }
-  .rc-image img{
-    width:100%;
-    height:auto;
-    display:block;
-    filter:grayscale(100%) brightness(0.7);
-    transition:filter 0.6s ease, transform 6s linear;
-  }
-  .recent-card:hover .rc-image img{
-    filter:grayscale(0%) brightness(1);
-    transform:translateY(calc(-100% + 360px));
-  }
-
-  .rc-footer{
-    margin-top:24px;
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .rc-info h3{
-    font-size:1.15rem;
-    margin:0;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    font-weight:700;
-  }
-  .rc-info .rc-tag{
-    display:block;
-    font-size:0.75rem;
-    color:var(--mute);
-    font-weight:600;
-    text-transform:uppercase;
-    margin-top:6px;
-    letter-spacing:0.1em;
-  }
-  .rc-num{
-    font-family:"Bricolage Grotesque";
-    font-size:0.9rem;
-    color:var(--accent);
-    font-weight:800;
-    margin-top:4px;
+  /* Recent Work — editorial project showcase */
+  .recent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  .recent-count{font-family:"Bricolage Grotesque";font-weight:800;color:var(--accent);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-bottom:6px}
+  .recent-filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .recent-filters button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 .85rem Figtree,sans-serif;padding:9px 18px;border-radius:99px;cursor:pointer;transition:all .25s}
+  .recent-filters button:hover{border-color:var(--accent);color:var(--fg)}
+  .recent-filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+  .recent-filters button:focus-visible,.recent-card:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+  .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
+  .recent-card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--card-shadow);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+  .recent-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--card-shadow-hover)}
+  .recent-card[hidden]{display:none}
+  .rc-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-elevated)}
+  .rc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .recent-card:hover .rc-media img{transform:scale(1.06)}
+  .rc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,8,.55));pointer-events:none}
+  .rc-platform{position:absolute;z-index:1;top:16px;left:16px;background:rgba(10,6,8,.72);backdrop-filter:blur(8px);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22)}
+  .rc-arrow{position:absolute;z-index:1;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);font-size:1.15rem;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .recent-card:hover .rc-arrow{transform:translate(3px,-3px) rotate(0deg)}
+  .rc-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .rc-body h3{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin:0}
+  .rc-num{font-family:"Bricolage Grotesque";font-size:.9rem;color:var(--accent);font-weight:800}
+  .rc-desc{color:var(--mute);line-height:1.6;flex:1}
+  .rc-link{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;color:var(--accent);font-size:.92rem}
+  .rc-link .rc-url{color:var(--mute);font-weight:600}
+  @media(max-width:860px){
+    .recent-grid{grid-template-columns:minmax(0,1fr)}
+    .recent-head{align-items:flex-start;flex-direction:column;gap:8px}
+    .rc-body{padding:22px}
   }
 
 .contact{
@@ -992,8 +946,19 @@ form .btn{justify-self:start;width:fit-content}
   </section>
 
   <section class="block" id="recent-work">
-    <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
-    <p class="sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
+    <div class="recent-head">
+      <div>
+        <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
+        <p class="sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
+      </div>
+      <div class="recent-count" data-bn="০৬টি প্রকল্প">06 Projects</div>
+    </div>
+    <div class="recent-filters" role="group" aria-label="Filter projects by platform">
+      <button type="button" data-filter="All" aria-pressed="true" data-bn="সব">All</button>
+      <button type="button" data-filter="Shopify" aria-pressed="false">Shopify</button>
+      <button type="button" data-filter="WordPress" aria-pressed="false">WordPress</button>
+      <button type="button" data-filter="HubSpot" aria-pressed="false">HubSpot</button>
+    </div>
     <div class="grid recent-grid" id="recentProjects"></div>
   </section>
 
@@ -1102,22 +1067,32 @@ const $ = s => document.querySelector(s);
 
 // Render recent work
 $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
-  <a href="https://${p.url}" target="_blank" rel="noopener" class="recent-card" style="animation-delay:${i * 100}ms;text-decoration:none;color:inherit;display:block;">
-    <div class="rc-window">
-      <div class="rc-header"><i></i><i></i><i></i></div>
-      <div class="rc-image">
-        <img src="${p.image}" alt="${p.name}" loading="lazy">
-      </div>
+  <a href="https://${p.url}" target="_blank" rel="noopener" class="recent-card" data-platform="${p.platform}" style="animation-delay:${i * 100}ms" aria-label="${p.name} — ${p.platform} project, opens ${p.url} in a new tab">
+    <div class="rc-media">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <span class="rc-platform">${p.platform}</span>
+      <span class="rc-arrow" aria-hidden="true">&#8599;</span>
     </div>
-    <div class="rc-footer">
-      <div class="rc-info">
-        <span class="rc-tag">${p.platform}</span>
+    <div class="rc-body">
+      <div class="rc-top">
         <h3>${p.name}</h3>
+        <span class="rc-num">0${i + 1}</span>
       </div>
-      <div class="rc-num">0${i + 1}</div>
+      <p class="rc-desc" data-bn="${p.descBn}">${p.desc}</p>
+      <span class="rc-link"><span data-bn="সাইট দেখুন">Visit site</span><span class="rc-url">${p.url}</span></span>
     </div>
   </a>
 `).join("");
+
+// Filter recent work by platform
+document.querySelectorAll(".recent-filters button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".recent-filters button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll(".recent-card").forEach(card => {
+      card.hidden = btn.dataset.filter !== "All" && card.dataset.platform !== btn.dataset.filter;
+    });
+  };
+});
 
 // Photo replacement
 if (ME.photo) {

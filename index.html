@@ -747,24 +747,6 @@ footer{
   margin-top:40px;
 }
 
-.photo{
-  width:72px;
-  height:72px;
-  border-radius:50%;
-  object-fit:cover;
-  background:linear-gradient(135deg, var(--sun), var(--accent));
-  color:#2b1500;
-  display:grid;
-  place-items:center;
-  font:800 1.5rem "Bricolage Grotesque";
-  margin-bottom:24px;
-  box-shadow:0 10px 30px -10px var(--accent-soft);
-  animation:photoFloat 4s ease-in-out infinite;
-}
-@keyframes photoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
 
 .wait{opacity:0}
 .show{animation:up 0.8s cubic-bezier(0.2,0.8,0.2,1) backwards}
@@ -854,7 +836,6 @@ form .btn{justify-self:start;width:fit-content}
 <main class="wrap" id="top">
   <div class="hero">
     <div>
-      <img src="https://github.com/ashik-shopify.png?size=288" alt="Ashikur Rahman" id="photo" class="photo" width="72" height="72" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/309154918?v=4&s=288'">
       <h1>
         <span data-bn="আপনার ব্র্যান্ডের মতো করে">I build</span>
         <em id="rot">Shopify stores</em>
@@ -995,7 +976,7 @@ form .btn{justify-self:start;width:fit-content}
 
 <script>
 // ---- EDIT YOUR DETAILS HERE ----
-const ME = { email: "", whatsapp: "", photo: "" };  // photo: image URL, e.g. "photo.jpg"
+const ME = { email: "", whatsapp: "" };
 const PROJECTS = [
   {
     platform: "Shopify",
@@ -1073,15 +1054,6 @@ $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
     </div>
   </a>
 `).join("");
-
-// Photo replacement
-if (ME.photo) {
-  const i = new Image();
-  i.src = ME.photo;
-  i.alt = "Ashikur Rahman";
-  i.className = "photo";
-  $("#photo").replaceWith(i);
-}
 
 // Direct contact
 $("#direct").textContent = [ME.email && "Email: " + ME.email, ME.whatsapp && "WhatsApp: " + ME.whatsapp].filter(Boolean).join("  ·  ");

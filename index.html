@@ -675,14 +675,8 @@ ol.steps p{
 
 
   /* Recent Work — editorial project showcase */
-  .recent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-  .recent-count{font-family:"Bricolage Grotesque";font-weight:800;color:var(--accent);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-bottom:6px}
-  .recent-filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-  .recent-filters button{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 .85rem Figtree,sans-serif;padding:9px 18px;border-radius:99px;cursor:pointer;transition:all .25s}
-  .recent-filters button:hover{border-color:var(--accent);color:var(--fg)}
-  .recent-filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-  .recent-filters button:focus-visible,.recent-card:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-  .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
+  .recent-card:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+  .grid.recent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
   .recent-card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--card-shadow);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
   .recent-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--card-shadow-hover)}
   .recent-card[hidden]{display:none}
@@ -693,17 +687,18 @@ ol.steps p{
   .rc-platform{position:absolute;z-index:1;top:16px;left:16px;background:rgba(10,6,8,.72);backdrop-filter:blur(8px);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22)}
   .rc-arrow{position:absolute;z-index:1;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);font-size:1.15rem;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .recent-card:hover .rc-arrow{transform:translate(3px,-3px) rotate(0deg)}
-  .rc-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .rc-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
   .rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-  .rc-body h3{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin:0}
+  .rc-body h3{font-size:1.2rem;font-weight:800;letter-spacing:-.01em;margin:0}
   .rc-num{font-family:"Bricolage Grotesque";font-size:.9rem;color:var(--accent);font-weight:800}
   .rc-desc{color:var(--mute);line-height:1.6;flex:1}
   .rc-link{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;color:var(--accent);font-size:.92rem}
   .rc-link .rc-url{color:var(--mute);font-weight:600}
-  @media(max-width:860px){
-    .recent-grid{grid-template-columns:minmax(0,1fr)}
-    .recent-head{align-items:flex-start;flex-direction:column;gap:8px}
-    .rc-body{padding:22px}
+  @media(max-width:1024px){
+    .grid.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .grid.recent-grid{grid-template-columns:minmax(0,1fr)}
   }
 
 .contact{
@@ -946,19 +941,8 @@ form .btn{justify-self:start;width:fit-content}
   </section>
 
   <section class="block" id="recent-work">
-    <div class="recent-head">
-      <div>
-        <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
+    <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
         <p class="sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
-      </div>
-      <div class="recent-count" data-bn="০৬টি প্রকল্প">06 Projects</div>
-    </div>
-    <div class="recent-filters" role="group" aria-label="Filter projects by platform">
-      <button type="button" data-filter="All" aria-pressed="true" data-bn="সব">All</button>
-      <button type="button" data-filter="Shopify" aria-pressed="false">Shopify</button>
-      <button type="button" data-filter="WordPress" aria-pressed="false">WordPress</button>
-      <button type="button" data-filter="HubSpot" aria-pressed="false">HubSpot</button>
-    </div>
     <div class="grid recent-grid" id="recentProjects"></div>
   </section>
 
@@ -1019,7 +1003,8 @@ const PROJECTS = [
     url: "zehnfashion.de",
     desc: "Custom Shopify theme and store build for fashion brand.",
     descBn: "ফ্যাশন ব্র্যান্ডের জন্য কাস্টম Shopify থিম ও স্টোর বিল্ড।",
-    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&h=500&fit=crop"
+    image: "https://image.thum.io/get/width/800/crop/750/noanimate/https://zehnfashion.de",
+    fallback: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&h=500&fit=crop"
   },
   {
     platform: "Shopify",
@@ -1027,7 +1012,8 @@ const PROJECTS = [
     url: "shokhergari.com",
     desc: "Custom Shopify theme and app development for automotive marketplace.",
     descBn: "মোটর যান বাজারপ্লেসের জন্য কাস্টম Shopify থিম ও অ্যাপ ডেভেলপমেন্ট।",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=500&fit=crop"
+    image: "https://image.thum.io/get/width/800/crop/750/noanimate/https://shokhergari.com",
+    fallback: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=500&fit=crop"
   },
   {
     platform: "WordPress",
@@ -1035,7 +1021,8 @@ const PROJECTS = [
     url: "nexelleagency.com",
     desc: "Full WordPress store build with custom sections and integrations.",
     descBn: "কাস্টম সেকশন ও ইন্টিগ্রেশনসহ পুরো WordPress স্টোর বিল্ড।",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop"
+    image: "https://image.thum.io/get/width/800/crop/750/noanimate/https://nexelleagency.com",
+    fallback: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop"
   },
   {
     platform: "WordPress",
@@ -1043,7 +1030,8 @@ const PROJECTS = [
     url: "comfortpower.net",
     desc: "WordPress website design and development for power solutions company.",
     descBn: "শক্তি সমাধান কোম্পানির জন্য ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট।",
-    image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=500&fit=crop"
+    image: "https://image.thum.io/get/width/800/crop/750/noanimate/https://comfortpower.net",
+    fallback: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=500&fit=crop"
   },
   {
     platform: "WordPress",
@@ -1059,7 +1047,8 @@ const PROJECTS = [
     url: "harkaccountants.com.au",
     desc: "Professional accounting firm website with custom theme and HubSpot integration.",
     descBn: "কাস্টম থিম ও HubSpot ইন্টিগ্রেশনসহ পেশাদার একাউন্টিং ফার্মের ওয়েবসাইট।",
-    image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&h=500&fit=crop"
+    image: "https://image.thum.io/get/width/800/crop/750/noanimate/https://harkaccountants.com.au",
+    fallback: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&h=500&fit=crop"
   }
 ];
 
@@ -1067,9 +1056,9 @@ const $ = s => document.querySelector(s);
 
 // Render recent work
 $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
-  <a href="https://${p.url}" target="_blank" rel="noopener" class="recent-card" data-platform="${p.platform}" style="animation-delay:${i * 100}ms" aria-label="${p.name} — ${p.platform} project, opens ${p.url} in a new tab">
+  <a href="https://${p.url}" target="_blank" rel="noopener" class="recent-card" style="animation-delay:${i * 100}ms" aria-label="${p.name} — ${p.platform} project, opens ${p.url} in a new tab">
     <div class="rc-media">
-      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <img src="${p.image}" alt="${p.name} homepage" loading="lazy" onerror="this.onerror=null;if('${p.fallback || ""}')this.src='${p.fallback || ""}'">
       <span class="rc-platform">${p.platform}</span>
       <span class="rc-arrow" aria-hidden="true">&#8599;</span>
     </div>
@@ -1083,16 +1072,6 @@ $("#recentProjects").innerHTML = PROJECTS.map((p, i) => `
     </div>
   </a>
 `).join("");
-
-// Filter recent work by platform
-document.querySelectorAll(".recent-filters button").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".recent-filters button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-    document.querySelectorAll(".recent-card").forEach(card => {
-      card.hidden = btn.dataset.filter !== "All" && card.dataset.platform !== btn.dataset.filter;
-    });
-  };
-});
 
 // Photo replacement
 if (ME.photo) {

@@ -132,14 +132,15 @@ body.bn .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.95rem}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(163,230,53,.6);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(163,230,53,.55)}70%{box-shadow:0 0 0 9px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
 h1{font-family:var(--font-head);font-size:clamp(2.55rem,5.6vw,4.35rem);line-height:1.08;font-weight:800;letter-spacing:-.022em;margin:26px 0 22px}
-h1 em{font-style:normal;display:inline-block;background:var(--grad);background-size:200% 100%;
+h1 em{font-style:normal;display:block;min-height:1.14em;background:var(--grad);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:gradShift 6s ease-in-out infinite alternate;transform-origin:50% 90%}
+  animation:gradShift 6s ease-in-out infinite alternate}
+h1 em::after{content:"";display:inline-block;width:.065em;height:.88em;margin-left:.1em;vertical-align:-.07em;
+  background:linear-gradient(180deg,var(--cyan),var(--lime));border-radius:2px;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  box-shadow:0 0 14px rgba(34,211,238,.65);animation:caretBlink 1.05s steps(1) infinite}
 @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
-h1 em.flip-out{animation:flipOut .34s ease-in forwards}
-h1 em.flip-in{animation:flipIn .45s cubic-bezier(.2,.9,.3,1.25) forwards,gradShift 6s ease-in-out infinite alternate}
-@keyframes flipOut{to{opacity:0;transform:translateY(-46%) rotateX(72deg)}}
-@keyframes flipIn{from{opacity:0;transform:translateY(52%) rotateX(-72deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
 .lead{color:var(--muted);font-size:1.13rem;max-width:34rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 48px}
 .stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:28px;max-width:36rem}
@@ -760,7 +761,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
     bn:["Shopify স্টোর","WordPress ওয়েবসাইট","HubSpot পেজ","Shopify অ্যাপ"]
   };
   var rotEl = document.getElementById("rot");
-  var rotIdx = 0, rotTimer = null;
+  var rotIdx = 0, typeTimer = null;
 
   function setStatFinal(el){
     el.textContent = localize(el.dataset.count) + (el.dataset.suffix || "");
@@ -782,25 +783,47 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
       if (el.dataset.done) setStatFinal(el);
     });
     rotIdx = 0;
-    rotEl.textContent = rotWords[lang][0];
+    startTyping();
     renderProjects();
   }
   document.getElementById("lang-en").addEventListener("click", function(){ applyLang("en"); });
   document.getElementById("lang-bn").addEventListener("click", function(){ applyLang("bn"); });
 
-  /* rotating headline word */
-  if (!reduced){
-    rotTimer = setInterval(function(){
-      rotEl.classList.remove("flip-in");
-      rotEl.classList.add("flip-out");
-      setTimeout(function(){
-        rotIdx = (rotIdx + 1) % rotWords[lang].length;
-        rotEl.textContent = rotWords[lang][rotIdx];
-        rotEl.classList.remove("flip-out");
-        rotEl.classList.add("flip-in");
-      }, 340);
-    }, 2800);
+  /* typing headline word: type, hold, delete, next */
+  function graphemes(str){
+    if (window.Intl && Intl.Segmenter){
+      return Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(str),
+        function(s){ return s.segment; });
+    }
+    return Array.from(str);
   }
+  function startTyping(){
+    clearTimeout(typeTimer);
+    if (reduced){ rotEl.textContent = rotWords[lang][rotIdx]; return; }
+    var chars = graphemes(rotWords[lang][rotIdx]), i = 0, deleting = false;
+    rotEl.textContent = "";
+    function tick(){
+      if (!deleting){
+        i++;
+        rotEl.textContent = chars.slice(0, i).join("");
+        if (i >= chars.length){ deleting = true; typeTimer = setTimeout(tick, 1750); return; }
+        typeTimer = setTimeout(tick, 72 + Math.random() * 55);
+      } else {
+        i--;
+        rotEl.textContent = chars.slice(0, i).join("");
+        if (i <= 0){
+          rotIdx = (rotIdx + 1) % rotWords[lang].length;
+          chars = graphemes(rotWords[lang][rotIdx]);
+          deleting = false;
+          typeTimer = setTimeout(tick, 380);
+          return;
+        }
+        typeTimer = setTimeout(tick, 36);
+      }
+    }
+    typeTimer = setTimeout(tick, 420);
+  }
+  startTyping();
 
   /* ---------- reveal on scroll ---------- */
   var revealIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){

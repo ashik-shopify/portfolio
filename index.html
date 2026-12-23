@@ -242,36 +242,73 @@ body.bn .pill{letter-spacing:0;text-transform:none;font-size:.85rem}
 .svc-hub .check-list li::before{border-color:var(--coral)}
 
 /* ---------- projects ---------- */
+.work-head{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:38px}
+.filters{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.filter-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.9rem;
+  padding:9px 17px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:color .3s,background .3s,transform .3s,box-shadow .3s}
+.filter-btn .f-count{font-size:.72rem;font-weight:700;background:rgba(255,255,255,.09);padding:1px 8px;border-radius:999px;transition:background .3s}
+.filter-btn:hover{color:var(--ink);transform:translateY(-1px)}
+.filter-btn.active{background:var(--grad);color:#fff;box-shadow:0 10px 28px rgba(221,17,87,.45)}
+.filter-btn.active .f-count{background:rgba(255,255,255,.24)}
+
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.proj{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;position:relative;
-  background:linear-gradient(165deg,var(--glass-2),var(--glass) 60%);border:1px solid var(--line);
-  transition:border-color .35s,box-shadow .35s;will-change:transform}
-.proj:hover{border-color:rgba(255,170,190,.45);box-shadow:0 28px 64px rgba(0,0,0,.5)}
-.proj-img{position:relative;aspect-ratio:16/10.5;overflow:hidden;background:#1d0e16;flex:none}
-.proj-img img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s cubic-bezier(.16,.84,.3,1)}
-.proj:hover .proj-img img{transform:scale(1.08)}
-.proj-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,6,11,.55));pointer-events:none}
+.proj{position:relative;display:block;aspect-ratio:3/3.55;border-radius:26px;overflow:hidden;isolation:isolate;
+  background:#1d0e16;border:1px solid var(--line);will-change:transform;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.16,.84,.3,1),border-color .35s,box-shadow .45s}
+.proj:hover{border-color:rgba(255,138,61,.55);
+  box-shadow:0 34px 74px rgba(0,0,0,.55),0 18px 54px rgba(221,17,87,.28),inset 0 0 0 1px rgba(255,170,190,.25)}
+.proj::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,138,61,.2),transparent 65%)}
+.proj:hover::before{opacity:1}
+.proj.filter-hide{opacity:0;transform:scale(.92) translateY(16px);pointer-events:none}
+.proj.filter-show{animation:cardIn .6s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--fd,0ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.proj-img{position:absolute;inset:0;overflow:hidden}
+.proj-img img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  transition:transform 1s cubic-bezier(.16,.84,.3,1)}
+.proj:hover .proj-img img{transform:scale(1.09)}
+.proj-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,5,9,.22) 0%,transparent 30%,rgba(12,5,9,.52) 56%,rgba(12,5,9,.95) 100%)}
 .proj-img .shine{position:absolute;top:0;left:-90%;width:55%;height:100%;z-index:2;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transition:left .8s ease;pointer-events:none}
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .85s ease;pointer-events:none}
 .proj:hover .shine{left:140%}
-.plat{position:absolute;top:14px;left:14px;z-index:3;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
-  padding:6px 13px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid}
-.plat-shopify{color:#d6f79b;background:rgba(80,110,30,.42);border-color:rgba(255,180,84,.5)}
-.plat-wordpress{color:#ffd9b0;background:rgba(120,60,10,.45);border-color:rgba(255,138,61,.5)}
-.plat-hubspot{color:#ffd2c4;background:rgba(120,45,25,.45);border-color:rgba(255,122,89,.55)}
-.proj-body{padding:24px 24px 22px;display:flex;flex-direction:column;flex:1;position:relative}
-.proj-body::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(124,140,255,.13),transparent 65%)}
-.proj:hover .proj-body::before{opacity:1}
-.proj h3{font-family:var(--font-head);font-size:1.22rem;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
-.proj p{color:var(--muted);font-size:.94rem;flex:1}
-.proj-foot{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:.9rem;font-weight:600}
-.proj-foot .visit{color:var(--ink)}
-.proj-foot .url{color:var(--muted-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.proj-arrow{margin-left:auto;width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
-  border:1px solid var(--line);background:var(--glass);transition:.35s cubic-bezier(.16,.84,.3,1)}
-.proj-arrow svg{width:16px;height:16px;transition:transform .35s}
-.proj:hover .proj-arrow{background:var(--grad);color:#0c0509;border-color:transparent;transform:translateX(4px)}
+.plat{position:absolute;top:16px;left:16px;z-index:4;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid;
+  transition:transform .45s cubic-bezier(.16,.84,.3,1)}
+.proj:hover .plat{transform:translateY(-3px)}
+.plat-shopify{color:#d6f79b;background:rgba(80,110,30,.45);border-color:rgba(149,191,71,.55)}
+.plat-wordpress{color:#ffd9b0;background:rgba(120,60,10,.48);border-color:rgba(255,138,61,.55)}
+.plat-hubspot{color:#ffd2c4;background:rgba(120,45,25,.48);border-color:rgba(255,122,89,.6)}
+.proj-num{position:absolute;top:14px;right:16px;z-index:4;font-family:var(--font-head);font-weight:800;font-size:.9rem;
+  letter-spacing:.1em;color:rgba(255,255,255,.85);background:rgba(12,5,9,.38);border:1px solid rgba(255,255,255,.22);
+  padding:5px 11px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.proj-body{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:24px 24px 22px;
+  transform:translateY(8px);transition:transform .55s cubic-bezier(.16,.84,.3,1)}
+.proj:hover .proj-body{transform:translateY(0)}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.proj-tags span{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffe3d6;
+  padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .45s cubic-bezier(.16,.84,.3,1),background .35s,border-color .35s}
+.proj:hover .proj-tags span{background:rgba(221,17,87,.32);border-color:rgba(255,138,61,.55);transform:translateY(-3px)}
+.proj:hover .proj-tags span:nth-child(2){transition-delay:.05s}
+.proj:hover .proj-tags span:nth-child(3){transition-delay:.1s}
+.proj h3{font-family:var(--font-head);font-size:1.42rem;font-weight:800;letter-spacing:-.015em;margin-bottom:7px;color:#fff}
+.proj p{color:rgba(255,240,235,.8);font-size:.94rem;line-height:1.55}
+.proj-foot{display:flex;align-items:center;gap:10px;margin-top:17px;padding-top:15px;
+  border-top:1px solid rgba(255,255,255,.16);font-size:.9rem;font-weight:600}
+.proj-foot .visit{color:#ff9a3d;background:linear-gradient(currentColor,currentColor) left bottom/0% 2px no-repeat;
+  transition:background-size .45s cubic-bezier(.16,.84,.3,1);padding-bottom:2px}
+.proj:hover .proj-foot .visit{background-size:100% 2px}
+.proj-foot .url{color:rgba(255,255,255,.55);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-arrow{margin-left:auto;width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);
+  transition:.4s cubic-bezier(.16,.84,.3,1)}
+.proj-arrow svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.16,.84,.3,1)}
+.proj:hover .proj-arrow{background:var(--grad);border-color:transparent;transform:translate(3px,-3px);
+  box-shadow:0 12px 30px rgba(221,17,87,.5)}
 .proj:hover .proj-arrow svg{transform:rotate(45deg)}
 
 /* ---------- process ---------- */
@@ -339,6 +376,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
   .hero-grid{gap:44px}
   .badge-shopify{right:0}.badge-wp{right:0}.badge-hub{left:0}.badge-liquid{left:0}
   .projects{grid-template-columns:repeat(2,1fr)}
+  .proj{aspect-ratio:3/3.35}
   .contact-panel{padding:44px}
   .contact-grid{gap:40px}
 }
@@ -378,6 +416,12 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
   .card{padding:26px 22px}
   .svc-cols{grid-template-columns:1fr;gap:22px}
   .projects{grid-template-columns:1fr}
+  .proj{aspect-ratio:10/11}
+  .work-head{align-items:flex-start}
+  .filters{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .filter-btn{white-space:nowrap}
+  .proj-body{padding:20px 20px 18px}
+  .proj h3{font-size:1.3rem}
   .process{grid-template-columns:1fr;gap:34px}
   .contact-panel{padding:34px 22px;border-radius:24px}
   form{grid-template-columns:1fr}
@@ -567,10 +611,18 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
   <!-- ================= WORK ================= -->
   <section id="recent-work">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-tag" data-bn="কাজ">Work</p>
-        <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
-        <p class="sec-sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
+      <div class="sec-head work-head reveal">
+        <div>
+          <p class="sec-tag" data-bn="কাজ">Work</p>
+          <h2 data-bn="সাম্প্রতিক কাজ">Recent Work</h2>
+          <p class="sec-sub" data-bn="আমার সম্প্রতি কিছু নির্বাচিত প্রকল্পের সংকলন">A collection of my recent selected projects.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by platform">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span data-bn="সব">All</span><span class="f-count">6</span></button>
+          <button type="button" class="filter-btn" data-filter="shopify" aria-pressed="false">Shopify<span class="f-count">3</span></button>
+          <button type="button" class="filter-btn" data-filter="wordpress" aria-pressed="false">WordPress<span class="f-count">2</span></button>
+          <button type="button" class="filter-btn" data-filter="hubspot" aria-pressed="false">HubSpot<span class="f-count">1</span></button>
+        </div>
       </div>
       <div class="projects" id="projects"></div>
     </div>
@@ -697,32 +749,32 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
 
   /* ---------- projects ---------- */
   var projects = [
-    { platform:"Shopify", title:"Zehn Fashion", url:"zehnfashion.de",
+    { platform:"Shopify", title:"Zehn Fashion", tags:["Custom Theme","Liquid","Fashion"], url:"zehnfashion.de",
       desc:"Custom Shopify theme and store build for fashion brand.",
       descBn:"ফ্যাশন ব্র্যান্ডের জন্য কাস্টম Shopify থিম ও স্টোর বিল্ড।",
       img:"https://image.thum.io/get/width/800/crop/750/noanimate/https://zehnfashion.de",
       fallback:"https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&h=500&fit=crop" },
-    { platform:"Shopify", title:"Shokher Gari", url:"shokhergari.com",
+    { platform:"Shopify", title:"Shokher Gari", tags:["Theme + App","Automotive","Marketplace"], url:"shokhergari.com",
       desc:"Custom Shopify theme and app development for automotive marketplace.",
       descBn:"মোটর যান বাজারপ্লেসের জন্য কাস্টম Shopify থিম ও অ্যাপ ডেভেলপমেন্ট।",
       img:"https://shokhergari.com/cdn/shop/files/Shokher_Gari_Website_Slider_Image_7_059631f8-3953-49e1-9ea2-8c451d696d5f.jpg?v=1795382692&width=1200",
       fallback:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&h=500&fit=crop" },
-    { platform:"Shopify", title:"Canyonways", url:"canyonways.com",
+    { platform:"Shopify", title:"Canyonways", tags:["Store Build","Jewelry","Gifting"], url:"canyonways.com",
       desc:"Shopify store for meaningful, personalized jewelry and keepsake gifts.",
       descBn:"অর্থবহ, ব্যক্তিগতকৃত জুয়েলারি ও স্মারক উপহারের Shopify স্টোর।",
       img:"https://image.thum.io/get/width/800/crop/750/noanimate/https://canyonways.com",
       fallback:"https://canyonways.com/cdn/shop/files/iStock-1326417862.jpg?v=1759435723&width=800" },
-    { platform:"WordPress", title:"Nexelle Agency", url:"nexelleagency.com",
+    { platform:"WordPress", title:"Nexelle Agency", tags:["Custom Sections","Integrations","Agency"], url:"nexelleagency.com",
       desc:"Full WordPress store build with custom sections and integrations.",
       descBn:"কাস্টম সেকশন ও ইন্টিগ্রেশনসহ পুরো WordPress স্টোর বিল্ড।",
       img:"https://image.thum.io/get/width/800/crop/750/noanimate/https://nexelleagency.com",
       fallback:"https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=500&fit=crop" },
-    { platform:"WordPress", title:"Comfort Power", url:"comfortpower.net",
+    { platform:"WordPress", title:"Comfort Power", tags:["Web Design","Development","Energy"], url:"comfortpower.net",
       desc:"WordPress website design and development for power solutions company.",
       descBn:"শক্তি সমাধান কোম্পানির জন্য ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট।",
       img:"https://image.thum.io/get/width/800/crop/750/noanimate/https://comfortpower.net",
       fallback:"https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=500&fit=crop" },
-    { platform:"HubSpot", title:"Hark Accountants", url:"harkaccountants.com.au",
+    { platform:"HubSpot", title:"Hark Accountants", tags:["Custom Theme","HubDB","Accounting"], url:"harkaccountants.com.au",
       desc:"Professional accounting firm website with custom theme and HubSpot integration.",
       descBn:"কাস্টম থিম ও HubSpot ইন্টিগ্রেশনসহ পেশাদার একাউন্টিং ফার্মের ওয়েবসাইট।",
       img:"https://image.thum.io/get/width/800/crop/750/noanimate/https://harkaccountants.com.au",
@@ -731,22 +783,59 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:36px 0 44px;pos
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   var grid = document.getElementById("projects");
 
+  var activeFilter = "all";
   function renderProjects(){
     grid.innerHTML = projects.map(function(p, i){
       var visit = lang === "bn" ? "সাইট দেখুন" : "Visit site";
       var desc = lang === "bn" ? p.descBn : p.desc;
-      return '<a class="proj spot tilt reveal" style="--d:' + (i % 3) * 0.1 + 's" href="https://' + p.url + '" target="_blank" rel="noopener">'
+      var tags = (p.tags || []).map(function(t){ return '<span>' + t + '</span>'; }).join("");
+      var hidden = activeFilter !== "all" && p.platform.toLowerCase() !== activeFilter;
+      return '<a class="proj spot tilt reveal" data-platform="' + p.platform.toLowerCase() + '" style="--d:' + (i % 3) * 0.1 + 's'
+        + (hidden ? ';display:none' : '') + '" href="https://' + p.url + '" target="_blank" rel="noopener">'
         + '<div class="proj-img"><img src="' + p.img + '" alt="' + p.title + ' — ' + p.url + '" loading="lazy" '
         + 'onerror="this.onerror=null;this.src=\'' + p.fallback + '\'">'
         + '<span class="shine" aria-hidden="true"></span>'
-        + '<span class="plat plat-' + p.platform.toLowerCase() + '">' + p.platform + '</span></div>'
-        + '<div class="proj-body"><h3>' + p.title + '</h3><p>' + desc + '</p>'
+        + '<span class="plat plat-' + p.platform.toLowerCase() + '">' + p.platform + '</span>'
+        + '<span class="proj-num" aria-hidden="true">0' + (i + 1) + '</span></div>'
+        + '<div class="proj-body"><div class="proj-tags">' + tags + '</div>'
+        + '<h3>' + p.title + '</h3><p>' + desc + '</p>'
         + '<div class="proj-foot"><span class="visit">' + visit + '</span><span class="url">' + p.url + '</span>'
         + '<span class="proj-arrow">' + arrow + '</span></div></div></a>';
     }).join("");
     bindSpotTilt(grid.querySelectorAll(".proj"));
     observeReveals(grid.querySelectorAll(".reveal"));
   }
+
+  /* animated platform filter */
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (btn.dataset.filter === activeFilter) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var shown = 0;
+      grid.querySelectorAll(".proj").forEach(function(card){
+        var show = activeFilter === "all" || card.dataset.platform === activeFilter;
+        if (show){
+          card.style.display = "";
+          card.classList.remove("filter-hide");
+          card.style.setProperty("--fd", (shown++ * 80) + "ms");
+          card.classList.remove("filter-show");
+          void card.offsetWidth;
+          card.classList.add("filter-show");
+          setTimeout(function(){ card.classList.remove("filter-show"); }, 900);
+        } else {
+          card.classList.add("filter-hide");
+          setTimeout(function(){
+            if (card.classList.contains("filter-hide")) card.style.display = "none";
+          }, reduced ? 0 : 380);
+        }
+      });
+    });
+  });
 
   /* ---------- language ---------- */
   var bnDigits = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};

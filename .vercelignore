@@ -2,6 +2,10 @@
 !/index.html
 !/api
 !/api/contact.js
+!/blog
+!/blog/index.html
+!/blog/posts
+!/blog/posts/*.html
 !/package.json
 !/vercel.json
 !/profile.webp

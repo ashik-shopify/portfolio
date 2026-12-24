@@ -141,13 +141,37 @@ animation:floaty 3.6s ease-in-out infinite alternate,borderflow 3.2s linear infi
 @media(max-width:480px){.float-chip{font-size:11.5px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.orbit,.float-chip{animation:none}}
 #form-status{font-size:13.5px;font-weight:600;margin:12px 0 0;color:var(--muted);min-height:1.2em}#form-status.ok{color:#b7e07a}#form-status.err{color:#fb8b8b}#submit-btn[disabled]{opacity:.65;cursor:wait}
+
+/* sticky header + mobile menu */
+html{scroll-padding-top:94px}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(12,5,9,.88);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);border-bottom:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.30)}
+.site-header nav{padding:14px 0;position:relative}
+.menu-btn{display:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,170,190,.32);background:var(--glass);color:var(--ink);cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-cta{display:none}
+@media(max-width:900px){
+ .menu-btn{display:flex}
+ .site-header .links{display:none;position:absolute;top:calc(100% + 12px);left:0;right:0;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:20px;background:rgba(23,10,17,.98);box-shadow:0 28px 60px rgba(0,0,0,.55)}
+ .site-header .links.open{display:flex}
+ .site-header .links a{padding:13px 14px;border-radius:13px;font-size:16px;color:var(--ink)}
+ .site-header .links a:hover,.site-header .links a.active{background:rgba(255,138,61,.13);color:#fff}
+ .site-header .links a.mobile-cta{display:block;background:var(--grad);color:#fff;font-weight:800;text-align:center;margin-top:8px}
+}
+@media(max-width:640px){
+ .site-header nav>.btn{display:none}
+ .site-header .logo{font-size:15px}
+}
 </style></head><body>
-<div class="wrap">
+<header class="site-header"><div class="wrap">
 <nav>
 <a class="logo" href="#top"><span class="mark">A</span>Ashikur Rahman</a>
-<div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#trust">Why me</a><a href="#process">Process</a><a href="/articles/">Articles</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="#contact" data-intent="Project enquiry">Start a project</a>
-</nav>
+<div class="links" id="site-menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#trust">Why me</a><a href="#process">Process</a><a href="/articles/">Articles</a><a href="#faq">FAQ</a><a class="mobile-cta" href="#contact" data-intent="Project enquiry">Start a project</a></div>
+<a class="btn" href="#contact" data-intent="Project enquiry">Start a project</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+</nav></div></header>
+<div class="wrap">
 
 <header class="hero" id="top">
 <div>
@@ -414,6 +438,23 @@ document.getElementById("projects").innerHTML=projects.map(function(p){
     .catch(function(){status.className="err";status.textContent="Your enquiry could not be sent. Please try again later.";})
     .finally(function(){submitBtn.disabled=false;});
   });
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),menu=document.getElementById('site-menu');
+  if(!btn||!menu)return;
+  function close(){menu.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=menu.classList.toggle('open');
+    btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body></html>

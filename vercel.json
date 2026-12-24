@@ -1,9 +1,14 @@
 {
-  "version": 2,
-  "routes": [
+  "redirects": [
     {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/blog",
+      "destination": "/articles/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/articles/:path*",
+      "permanent": true
     }
   ]
 }
